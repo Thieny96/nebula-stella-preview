@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+  <head><meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nebula Stella · GPS-Korrektur</title>
+    <script type="module">(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))t(e);new MutationObserver(e=>{for(let n of e)if(n.type===`childList`)for(let e of n.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&t(e)}).observe(document,{childList:!0,subtree:!0});function t(e){var t;if(e.ep)return;e.ep=!0;let n=(t={},e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t);fetch(e.href,n).catch(()=>{})}})();function e(e,t){let n=e.trim().replace(`,`,`.`);return/^\d+[.]\d+$/.test(n)&&n.replace(/0+$/,``)===t}var t=document.querySelector(`form`),n=document.querySelector(`[role=status]`),r=document.querySelector(`button`),i;function a(){clearTimeout(i),r.disabled=!1,n.className=``,n.replaceChildren()}t.oninput=a,t.onsubmit=o=>{o.preventDefault(),a();let s=new FormData(t),c=function(t,n,r){if(![t,n].every(e=>/^\d+(?:[.,]\d+)?$/.test(e.trim())))return`Bitte prüfen Sie das Zahlenformat der Koordinaten.`;let i=new Date(r);return!Number.isFinite(i.getTime())||i.toISOString().slice(0,10)!==r||r.startsWith(`0000`)?`Bitte prüfen Sie das Aufzeichnungsdatum.`:r===`2026-12-25`?!e(t,`47.6175`)||!e(n,`10.4956`)?`Bitte prüfen Sie die ursprünglichen Koordinaten für N und E.`:``:`Für den angegebenen Zeitraum konnten keine relevanten Positionsabweichungen festgestellt werden.`}(String(s.get(`n`)),String(s.get(`e`)),String(s.get(`date`)));c?n.textContent=c:(r.disabled=!0,n.className=`busy`,n.textContent=`Position wird berechnet …`,i=window.setTimeout(()=>{a(),n.append(document.querySelector(`template`).content.cloneNode(!0)),n.scrollIntoView({block:`nearest`})},1e3))};</script>
+    <style>*{box-sizing:border-box}body{color:#f5fbff;background:radial-gradient(at 90% 0,#17445a,#0000 58%),#081524;min-height:100vh;margin:0;font:16px/1.5 system-ui}main{max-width:510px;margin:auto;padding:7vh 20px}header{color:#8ce4da;letter-spacing:.2em;align-items:center;gap:12px;font-size:13px;font-weight:650;display:flex}h1{letter-spacing:-.04em;margin:28px 0 0;font-size:clamp(32px,8vw,46px)}p{color:#c1d4e4;margin:8px 0 22px}form{background:#142b40;border:1px solid #335168;border-radius:20px;padding:20px}form,.pair{gap:18px;display:grid}.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{min-width:0;font-size:14px}input,button,a{border-radius:9px;width:100%;min-width:0;padding:12px 8px;font:16px system-ui;display:block}input{appearance:none;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;color:#fff;background:#091c2c;border:1px solid #537086;min-height:48px;margin-top:6px}button,a{color:#072329;text-align:center;cursor:pointer;background:#89ebd7;border:0;font-weight:700;text-decoration:none}[role=status]{margin-top:22px}strong{color:#fff;font-size:19px}.busy:after{content:"";transform-origin:0;background:#89ebd7;height:2px;animation:1s linear scan;display:block}@keyframes scan{0%{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.busy:after{animation:none}}
+</style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg
+          viewBox="0 0 64 64"
+          width="48"
+          stroke="currentColor"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="32" cy="32" r="20" />
+          <ellipse
+            cx="32"
+            cy="32"
+            rx="33"
+            ry="9"
+            transform="rotate(-35 32 32)"
+          />
+          <circle cx="50" cy="15" r="3" fill="currentColor" />
+        </svg>
+        NEBULA STELLA
+      </header>
+      <h1>GPS-Korrektur</h1>
+      <p>
+        Geben Sie die ursprünglichen Koordinaten und das Datum der Aufzeichnung
+        ein.
+      </p>
+      <form>
+        <div class="pair">
+          <label
+            >Breitengrad N<input name="n" inputmode="decimal" required
+          /></label>
+          <label
+            >Längengrad E<input name="e" inputmode="decimal" required
+          /></label>
+        </div>
+        <label
+          >Datum der Aufzeichnung<input type="date" name="date" required
+        /></label>
+        <button>Koordinaten korrigieren</button>
+      </form>
+      <div role="status"></div>
+      <template
+        ><h2>Positionsabweichung erfolgreich korrigiert</h2>
+        <p>Ursprüngliche Position<br />N 47.6175° · E 10.4956°</p>
+        <p>
+          Korrigierte Position<br /><strong>N 47.6004° · E 10.4455°</strong>
+        </p>
+        <a
+          href="https://www.google.com/maps/search/?api=1&amp;query=47.6004%2C10.4455"
+          >In Google Maps öffnen ↗</a
+        ></template
+      >
+    </main>
+  </body>
+</html>
